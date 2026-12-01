@@ -81,7 +81,7 @@ cd site && npm run build  # Build static output to dist/
 - **AI & Education links**: Edit the `edTechResources` array in `site/src/pages/resources.astro` (displayed as 2-column square card grid)
 - **Contact info**: Edit `site/src/components/ContactModal.astro`
 - **Bio/Roles**: Edit `BioSection.astro` and `RolesSection.astro`
-- **CV**: Replace the PDF at `site/public/files/CV_EricSo.pdf` (navbar and bio links auto-update). See cv_workflow memory for the full recompile-from-LaTeX flow.
+- **CV**: Source is `Files/CV/main_*.tex` (plus `pubs_*.tex`, `research_in_progress.tex`). Compile in a scratch directory with two `pdflatex` passes so aux/log files stay out of the folder. **Every time the CV compiles, save the PDF to BOTH `Files/CV/CV_EricSo.pdf` (Eric's standing request, 2026-12-01) and `site/public/files/CV_EricSo.pdf`** (navbar and bio links auto-update).
 - **LinkedIn/Social**: Edit the navbar right-side buttons in `site/src/components/Navbar.astro`
 - **Now page**: Edit `site/src/pages/now.astro` — update the `lastUpdated` string in the frontmatter + the content lists. Should reflect what Eric is currently working on at the top of his mind.
 - **New top-level pages**: Add the route file under `site/src/pages/`. To be fully integrated, also (1) add the route key to `pages` in `site/src/pages/og/[...route].ts` so an OG image is generated, and (2) add an entry to `search-index.ts` so it's discoverable in Cmd+K.
