@@ -401,3 +401,7 @@ Result: white buttons on white background = invisible.
 ### Session 24: 2026-12-01 (CV editorial and referee lists)
 
 - Content update only. Removed the JAR Associate Editor line from Editorial Experience and the five accounting journals (JAE, JAR, TAR, RAST, CAR) from Referee Service in `Files/CV/main_20261111.tex`. CV remains six pages; rebuilt and replaced `site/public/files/CV_EricSo.pdf`.
+
+### Session 25: 2026-12-01 (CV professional service removed)
+
+- Content update only. Per Eric, deleted the entire Professional Service section from `Files/CV/main_20261111.tex` (MIT Sloan roles, dissertation committees, editorial experience, referee service). The CV now ends with Outside Engagements and dropped from six to five pages. Rebuilt and replaced `site/public/files/CV_EricSo.pdf`. The removed text is recoverable from git history (commit cfd00f6).
