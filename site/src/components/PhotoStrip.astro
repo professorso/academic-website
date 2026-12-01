@@ -1,5 +1,7 @@
 ---
-// PhotoStrip.astro — User-controlled horizontal strip of action photos
+// PhotoStrip.astro — Auto-scrolling horizontal strip of action photos.
+// Scrolls continuously and loops; pauses on hover, focus, or touch, and can
+// still be scrolled by hand. Reduced-motion users get a static, manual strip.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const photos = [
   { src: `${base}/images/Action1.jpg`, alt: 'Eric So speaking' },
@@ -24,6 +26,12 @@ const photos = [
         <img src={photo.src} alt={photo.alt} loading="lazy" />
       </div>
     ))}
+    {/* Second copy makes the loop seamless; hidden from assistive tech */}
+    {photos.map((photo) => (
+      <div class="strip-item strip-item--clone" aria-hidden="true">
+        <img src={photo.src} alt="" loading="lazy" />
+      </div>
+    ))}
   </div>
 </div>
 
@@ -33,7 +41,6 @@ const photos = [
     scrollbar-width: thin;
     scrollbar-color: var(--gray-600) var(--black);
     overscroll-behavior-inline: contain;
-    scroll-snap-type: inline proximity;
     padding: 1rem 0;
     background: var(--black);
   }
@@ -50,7 +57,6 @@ const photos = [
     width: 320px;
     height: 220px;
     overflow: hidden;
-    scroll-snap-align: start;
   }
 
   .strip-item img {
@@ -66,4 +72,67 @@ const photos = [
       height: 160px;
     }
   }
+
+  /* No auto-scroll for reduced motion, so the duplicate set is unnecessary */
+  @media (prefers-reduced-motion: reduce) {
+    .strip-item--clone {
+      display: none;
+    }
+  }
 </style>
+
+<script>
+  const SPEED = 40; // pixels per second
+  const RESUME_DELAY = 2500; // ms after a manual interaction before auto-scroll resumes
+
+  function initStrip(wrapper: HTMLElement) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const firstClone = wrapper.querySelector<HTMLElement>('.strip-item--clone');
+    const firstItem = wrapper.querySelector<HTMLElement>('.strip-item');
+    if (!firstClone || !firstItem) return;
+
+    let position = wrapper.scrollLeft; // float accumulator; scrollLeft may round
+    let hovering = false;
+    let focused = false;
+    let visible = true;
+    let pausedUntil = 0;
+    let last = performance.now();
+
+    const loopWidth = () => firstClone.offsetLeft - firstItem.offsetLeft;
+    const pauseForInteraction = () => {
+      pausedUntil = performance.now() + RESUME_DELAY;
+    };
+
+    wrapper.addEventListener('mouseenter', () => (hovering = true));
+    wrapper.addEventListener('mouseleave', () => {
+      hovering = false;
+      position = wrapper.scrollLeft;
+    });
+    wrapper.addEventListener('focusin', () => (focused = true));
+    wrapper.addEventListener('focusout', () => (focused = false));
+    wrapper.addEventListener('pointerdown', pauseForInteraction);
+    wrapper.addEventListener('touchstart', pauseForInteraction, { passive: true });
+    wrapper.addEventListener('wheel', pauseForInteraction, { passive: true });
+    wrapper.addEventListener('keydown', pauseForInteraction);
+
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(wrapper);
+
+    function tick(now: number) {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      const paused = hovering || focused || !visible || document.hidden || now < pausedUntil;
+      if (paused) {
+        position = wrapper.scrollLeft; // pick up wherever the user left it
+      } else {
+        const width = loopWidth();
+        position += SPEED * dt;
+        if (width > 0 && position >= width) position -= width;
+        wrapper.scrollLeft = position;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll<HTMLElement>('.strip-wrapper').forEach(initStrip);
+</script>

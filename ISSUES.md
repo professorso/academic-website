@@ -405,3 +405,9 @@ Result: white buttons on white background = invisible.
 ### Session 25: 2026-12-01 (CV professional service removed)
 
 - Content update only. Per Eric, deleted the entire Professional Service section from `Files/CV/main_20261111.tex` (MIT Sloan roles, dissertation committees, editorial experience, referee service). The CV now ends with Outside Engagements and dropped from six to five pages. Rebuilt and replaced `site/public/files/CV_EricSo.pdf`. The removed text is recoverable from git history (commit cfd00f6).
+
+### Session 26: 2026-12-01 (photo strip auto-scroll restored)
+
+- Eric reported that the homepage photo strip no longer moved like a carousel. Not a bug: the 2026-09-03 design pass deliberately replaced the auto-scrolling marquee with a manual strip.
+- Restored the carousel motion with a script that advances the strip's `scrollLeft` (40px/s) over a duplicated, aria-hidden photo set, keeping manual scrolling. It pauses on hover/focus, for 2.5s after wheel/touch/drag/keys, when off-screen, or when the tab is hidden; reduced-motion users get the static strip. Removed scroll-snap, which would fight the motion.
+- Verified in headless Chrome against the production build: moved 80px in 2s, held position during a manual scroll, then resumed and wrapped seamlessly past the loop point.
