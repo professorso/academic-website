@@ -391,3 +391,9 @@ Result: white buttons on white background = invisible.
 - Content update only; no bugs found. Added `onAYMcuxCDY` to the top of the Media-page videos, with its title verified through YouTube oEmbed.
 - Added CFO Summit, Rotman, and TEDxYPO photos to the homepage strip, resized to 1600px wide (TEDxYPO kept at its native 1280px).
 - Production build passed; generated pages contain the video embed and all three images. Browser preview not checked.
+
+### Session 23: 2026-12-01 (CV spacing fix)
+
+- **Bug**: The CV showed an extra blank line between the two bullets of "Investor Corporate Visits and Predictable Returns". Its "Published in..." line exactly filled the text width, so the space from the source line break ahead of `\vspace*{-.07in}` was set on a blank line of its own.
+- **Fix**: Ended that line in `Files/CV/pubs_finance.tex` with `%` to suppress the space. Page 3 now fits two more entries; the CV remains six pages. Rebuilt and replaced `site/public/files/CV_EricSo.pdf`.
+- **Prevention**: If a CV bullet gains unexplained space below it, check whether the preceding line fills the width and end it with `%`.
