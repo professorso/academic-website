@@ -87,7 +87,7 @@ cd site && npm run build  # Build static output to dist/
 - **New top-level pages**: Add the route file under `site/src/pages/`. To be fully integrated, also (1) add the route key to `pages` in `site/src/pages/og/[...route].ts` so an OG image is generated, and (2) add an entry to `search-index.ts` so it's discoverable in Cmd+K.
 
 ## Design Decisions
-- **Photos**: Homepage photo strip currently uses Action1-3, Action6-8, Action10 plus IDE1 + IDE2 (MIT IDE Conference, April 2026). Photos are color as of 2026-04-16 (grayscale filter removed). Subpage headers use backdrop images from `public/images/backdrops/`. Do NOT use Action5.jpg anywhere. Action4 is also omitted (too dark). Source photos in `../Photos/` are full-res (4128×2752, several MB); resize to ~1600px wide with `sips --resampleWidth 1600 -s formatOptions 80` before placing in `public/images/`.
+- **Photos**: Homepage photo strip currently uses Action1-3, Action6-8, Action10, IDE1 + IDE2 (MIT IDE Conference, April 2026), plus CFOSummit, Rotman, and TEDxYPO (added 2026-12-01). Photos are color as of 2026-04-16 (grayscale filter removed). Subpage headers use backdrop images from `public/images/backdrops/`. Do NOT use Action5.jpg anywhere. Action4 is also omitted (too dark). Source photos in `../Photos/` are full-res (4128×2752, several MB); resize to ~1600px wide with `sips --resampleWidth 1600 -s formatOptions 80` before placing in `public/images/`.
 - **Photo strip**: Decorative only — no hover effects, no click behavior, images have `pointer-events: none`
 - **Subpage header images**: Research → `Sloan2.jpeg`, Working Papers → `blurred-abstract-background...jpg`, Media → `BlurredBackground.jpg`, Data → `Sloan2.jpeg`
 - **Color scheme**: Black-and-white high-contrast with scroll-triggered inversions. MIT red (#A31F34) used sparingly.
@@ -102,7 +102,8 @@ cd site && npm run build  # Build static output to dist/
 - **Data page**: Datasets section (list layout) with disclaimer underneath. AI & Education section (2-column square card grid). No code resources section.
 - **Media page**: Videos section (responsive grid of YouTube embeds). Press section (3-column card grid, 2 on tablet, 1 on mobile).
 
-## Build Status (as of 2026-11-11)
+## Build Status (as of 2026-12-01)
+- **New media (Dec 1)**: Added The Innovation Show interview "AI Gravity: Eric So on What AI Is Doing to Your Brain | The Collision" (`onAYMcuxCDY`, title from YouTube oEmbed) first in the Media-page video grid (now 13 videos). Added three photos to the homepage strip: `CFOSummit.jpg` (MIT Sloan CFO Summit fireside chat), `Rotman.jpg` (Rotman talk), `TEDxYPO.jpg` (remote TEDxYPO talk), resized from `Photos/` sources.
 - **Box Jumping**: Cohen, Kim, So is accepted at the *Journal of Financial Economics*. Moved from Working Papers to the top of Research → Behavioral and Financial Economics and added to the CV (`pubs_finance.tex`). Retains its SSRN link.
 - **New AI working papers**: "Mitigating Agentic Misalignment via Jacobian Workspace Self-Supervision" (Igbinedion, Ricardez, Karaman, So) and "Adding AI Advice to Trading Interfaces Induces Overtrading and Reduces Investor Welfare" (De Simone, Ricárdez, So, Lo). No links yet. Listed on Research → AI, Working Papers, search index, and CV.
 - **Featured-paper order**: ICML (Lost in Context), NeurIPS (Loyalty Capture), COLM (The Profit Alignment Problem), Jacobian Workspace Self-Supervision, Adding AI Advice to Trading Interfaces. The two new papers replaced AI Advisors and Breaking Bad Financial Habits in their slots. Active CV: `Files/CV/main_20261111.tex` (now six pages).

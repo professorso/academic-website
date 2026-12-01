@@ -385,3 +385,9 @@ Result: white buttons on white background = invisible.
 - Content update only; no bugs found. Production build passed, and the generated pages contain the new entries.
 - The CV went from five to six pages after three entries were added.
 - zsh gotcha: `rm -f *.aux *.log *.out *.toc` fails as a whole when one glob matches nothing (here, no `.toc` file), leaving the build files behind. Remove the build files by explicit name instead.
+
+### Session 22: 2026-12-01 (Innovation Show video and three strip photos)
+
+- Content update only; no bugs found. Added `onAYMcuxCDY` to the top of the Media-page videos, with its title verified through YouTube oEmbed.
+- Added CFO Summit, Rotman, and TEDxYPO photos to the homepage strip, resized to 1600px wide (TEDxYPO kept at its native 1280px).
+- Production build passed; generated pages contain the video embed and all three images. Browser preview not checked.
